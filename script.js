@@ -1,8 +1,8 @@
 // Add media paths only when the official files are ready.
 const concertMedia = {
   highlights: { video: '', captions: '' },
-  behindTheScenes: { video: './assets/behind-the-scenes-1.mp4', captions: '' },
-  behindTheScenesSecond: { video: './assets/behind-the-scenes-2.mp4', captions: '' },
+  behindTheScenes: { video: './assets/behind-the-scenes-1.mp4', captions: '', poster: './assets/behind-the-scenes-1.jpg' },
+  behindTheScenesSecond: { video: './assets/behind-the-scenes-2.mp4', captions: '', poster: './assets/behind-the-scenes-2.jpg' },
   creator: { video: './assets/kol-recommendation-2.mp4', captions: '', poster: '' },
   stage: { image: '', alt: '' },
   audience: { image: '', alt: '' },

@@ -222,7 +222,8 @@ h3 { font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 2.2rem); line-height: 1.1
 .feature-content { padding: clamp(1.25rem, 3.2vw, 3rem); }
 .feature-content dl { margin-block: 1.25rem; }
 @media (max-width: 700px) {
-  .festival-art { aspect-ratio: 6 / 5; }
+  .festival-art { display: block; }
+  .festival-art img { position: static; height: auto; }
 }
 
 .feature-content .event-schedule {
@@ -280,7 +281,11 @@ h3 { font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 2.2rem); line-height: 1.1
   height: 100%;
   pointer-events: none;
 }
-.football-card-motion { z-index: -2; object-fit: cover; }
+.football-card-motion { z-index: -2; object-fit: cover; object-position: center top; }
+@media (max-width: 849px) {
+  .future-card.football { min-height: 0; aspect-ratio: 3 / 4; }
+  .football-card-motion { object-fit: contain; object-position: center; }
+}
 .future-card.football::before {
   content: "";
   z-index: -1;
