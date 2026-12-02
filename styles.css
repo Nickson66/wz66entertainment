@@ -57,10 +57,10 @@ nav[data-menu-panel] a { padding: .8rem .2rem; font-size: 1.05rem; }
 .car { --art: url("./assets/car.jpg"); --base: #22182c; }
 .sport { --art: url("./assets/badminton.jpg"); --base: #2c1844; }
 .microphone { --art: url("./assets/microphone.jpg"); --base: #29163e; }
-.slide { display: grid; align-items: end; min-height: clamp(35rem, 73svh, 49rem); background: linear-gradient(90deg, #0b0712f5 1%, #100919ce 31%, #10091932 75%), linear-gradient(0deg,#0b090e 0%,transparent 50%), var(--art) center 55% / cover, var(--base); }
+.slide { display: grid; align-items: end; min-height: clamp(27rem, 60svh, 39rem); background: linear-gradient(90deg, #0b0712f5 1%, #100919ce 31%, #10091932 75%), linear-gradient(0deg,#0b090e 0%,transparent 50%), var(--art) center 55% / cover, var(--base); }
 .slide.enter { animation: reveal .42s ease both; }
 @keyframes reveal { from { opacity: .25; transform: translateX(.6rem); } to { opacity: 1; transform: none; } }
-.hero-content { padding-block: 4rem 7.8rem; }
+.hero-content { padding-block: 2.5rem 3rem; }
 .eyebrow { color: var(--violet); font-size: .84rem; line-height: 1.4; font-weight: 650; text-transform: uppercase; letter-spacing: .19em; margin: 0 0 1rem; }
 h1, h2, h3, p { margin: 0; }
 h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.055em; line-height: .98; }
@@ -69,10 +69,10 @@ h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; lette
 .hero-content > p:not(.eyebrow) { max-width: 28rem; margin-block: 1.45rem 1.65rem; color: #e1d9e7; }
 .button { display: inline-block; background: #e6cdff; color: #1d1029; padding: .85rem 1.2rem; font-weight: 650; text-decoration: none; }
 .button:hover { background: #f4e7ff; }
-.hero-bottom { position: absolute; inset: auto 0 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; align-items: end; }
-.carousel-controls { display: flex; gap: .75rem; }
-.carousel-controls button { border: 0; border-top: 2px solid #ffffff55; color: #e5dce9; background: transparent; min-height: 44px; padding: .35rem .4rem; text-align: left; font-size: .84rem; }
-.carousel-controls button[aria-pressed="true"] { border-color: var(--violet); color: #fff; }
+
+
+
+
 .image-note { display: inline-block; background: #100a17e8; color: #f0e5f8; padding: .25rem .5rem; font-size: .76rem; }
 .section { padding-block: clamp(3.25rem, 7vw, 6.5rem); }
 .section + .section { border-top: 1px solid var(--line); }
@@ -104,7 +104,7 @@ h3 { font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 2.2rem); line-height: 1.1
 @media (max-width: 700px) {
   .header-inner { flex-wrap: wrap; gap: 0; padding-block: .65rem; }
   nav { width: 100%; flex-wrap: wrap; gap: .7rem 1.3rem; padding: .65rem 0; }
-  .slide { min-height: 35rem; background-position: center,center,58% center; }
+  .slide { min-height: clamp(24rem, 57svh, 32rem); background-position: center,center,58% center; }
   .hero h1, .hero h2 { font-size: clamp(2.8rem, 10.5vw, 4.5rem); }
   .intro, .feature, .grid { grid-template-columns: 1fr; }
   .feature-image { min-height: 14rem; }
@@ -122,14 +122,11 @@ h3 { font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 2.2rem); line-height: 1.1
 .media-cover:not(.concert, .microphone) { --art: radial-gradient(ellipse at 70% 15%, #392847, transparent 75%); --base: #19121f; }
 .media-cover:has(.media-asset) { background: #080609; }
 .media-asset { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.carousel-controls { flex-wrap: wrap; gap: .3rem .65rem; }
+
 @media (min-width: 850px) {
   .media-grid, .future-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 420px) {
-  .hero-content { padding-bottom: 9rem; }
-  .carousel-controls button { font-size: .78rem; padding-inline: .2rem; }
-}
+
 
 .updates { position: relative; margin-bottom: 1.75rem; }
 .updates-track {
@@ -503,3 +500,61 @@ h3 { font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 2.2rem); line-height: 1.1
   .footer-social { grid-template-columns: minmax(0, 1fr); max-width: 17rem; }
 }
 
+
+.section { padding-block: clamp(1.9rem, 4.2vw, 3.4rem); }
+.vision { padding-block: clamp(2.15rem, 4.5vw, 3.5rem); }
+.kol-feature { max-width: 45rem; }
+#media .media-heading { margin-top: 1.5rem; }
+.backstage-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: .7rem;
+  margin-top: .9rem;
+  padding-bottom: .45rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #77558f transparent;
+}
+.backstage-rail figure { min-width: 0; margin: 0; scroll-snap-align: start; }
+.backstage-rail .behind-scenes-video,
+.backstage-rail .stage-setup-photo { aspect-ratio: 3 / 4; }
+.backstage-rail .stage-setup-photo { height: auto; object-fit: cover; }
+.backstage-rail .card-copy { padding: .65rem .7rem; font-size: .84rem; }
+@media (max-width: 900px) {
+  .backstage-rail { grid-auto-columns: 29%; }
+}
+@media (max-width: 560px) {
+  .backstage-rail { grid-auto-columns: 62%; }
+}
+
+.backstage-hint { display: none; color: var(--muted); font-size: .85rem; margin-top: .4rem; }
+@media (max-width: 900px) { .backstage-hint { display: block; } }
+
+.hero .slides { touch-action: pan-y; overflow: hidden; }
+@media (pointer: fine) {
+  .hero .slides { cursor: grab; }
+  .hero .slides.is-dragging, .hero .slides.is-dragging a { cursor: grabbing; user-select: none; }
+}
+.hero .slides.is-dragging .slide { animation: none; }
+
+.ambassador {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+  align-items: center;
+  gap: .85rem 2rem;
+  padding: 1.05rem clamp(1rem, 3vw, 2rem);
+  margin-block: 1rem .2rem;
+  background: linear-gradient(120deg, #21152d, var(--panel) 65%);
+  border: 1px solid var(--line);
+}
+.ambassador .eyebrow { margin-bottom: .45rem; }
+.ambassador h2 {
+  font: 600 clamp(1.5rem, 3.2vw, 2.5rem)/1.12 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.035em;
+}
+.ambassador video { display: block; width: 100%; height: auto; aspect-ratio: 600 / 338; background: #090610; }
+@media (max-width: 700px) {
+  .ambassador { grid-template-columns: minmax(0, 1fr); }
+}

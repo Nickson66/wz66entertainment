@@ -11,6 +11,12 @@ const concertMedia = {
 
 document.querySelectorAll('[data-media]').forEach((panel) => {
   const media = concertMedia[panel.dataset.media];
+  const optionalGroup = panel.closest('[data-optional-media]');
+  if (optionalGroup) {
+    const hasMedia = Boolean(media.video || media.image);
+    panel.closest('.media-card').hidden = !hasMedia;
+    if (hasMedia) optionalGroup.hidden = false;
+  }
   if (media.video) {
     const video = document.createElement('video');
     video.className = 'media-asset';
@@ -46,23 +52,71 @@ document.querySelectorAll('[data-media]').forEach((panel) => {
   }
 });
 
-const slides = [...document.querySelectorAll('.slide')];
-const controls = document.querySelector('.carousel-controls');
-const buttons = [...controls.querySelectorAll('button')];
+const hero = document.querySelector('.hero');
+const heroTrack = hero.querySelector('.slides');
+const slides = [...heroTrack.querySelectorAll('.slide')];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let heroIndex = 0;
+let heroDrag = null;
+let ignoreHeroClick = false;
+let heroResumeAfter = 0;
 
-function showSlide(index) {
-  slides.forEach((slide, position) => {
-    const active = position === index;
-    slide.hidden = !active;
-    slide.classList.toggle('enter', active);
-    buttons[position].setAttribute('aria-pressed', String(active));
-  });
+function advanceHero(direction) {
+  slides[heroIndex].hidden = true;
+  slides[heroIndex].classList.remove('enter');
+  heroIndex = (heroIndex + direction + slides.length) % slides.length;
+  slides[heroIndex].hidden = false;
+  slides[heroIndex].classList.add('enter');
 }
 
-controls.hidden = false;
-buttons.forEach((button, index) => {
-  button.addEventListener('click', () => showSlide(index));
+heroTrack.addEventListener('pointerdown', (event) => {
+  if (!event.isPrimary || event.button !== 0) return;
+  ignoreHeroClick = false;
+  heroDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, active: false };
 });
+heroTrack.addEventListener('pointermove', (event) => {
+  if (heroDrag?.id !== event.pointerId) return;
+  const dx = event.clientX - heroDrag.x;
+  const dy = event.clientY - heroDrag.y;
+  if (!heroDrag.active) {
+    if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+      heroDrag = null;
+      return;
+    }
+    if (Math.abs(dx) < 8) return;
+    heroDrag.active = true;
+    ignoreHeroClick = true;
+    heroTrack.setPointerCapture(event.pointerId);
+    heroTrack.classList.add('is-dragging');
+  }
+  const offset = Math.max(-64, Math.min(64, dx * .3));
+  if (!reduceMotion.matches) slides[heroIndex].style.transform = 'translateX(' + offset + 'px)';
+});
+function finishHeroDrag(event) {
+  if (heroDrag?.id !== event.pointerId) return;
+  const distance = event.clientX - heroDrag.x;
+  const changeSlide = heroDrag.active && event.type === 'pointerup' && Math.abs(distance) >= 34;
+  if (heroDrag.active) heroResumeAfter = Date.now() + 8000;
+  heroDrag = null;
+  heroTrack.classList.remove('is-dragging');
+  slides[heroIndex].style.removeProperty('transform');
+  if (changeSlide) advanceHero(distance < 0 ? 1 : -1);
+}
+document.addEventListener('pointerup', finishHeroDrag);
+document.addEventListener('pointercancel', finishHeroDrag);
+heroTrack.addEventListener('lostpointercapture', finishHeroDrag);
+heroTrack.addEventListener('dragstart', (event) => event.preventDefault());
+heroTrack.addEventListener('click', (event) => {
+  if (!ignoreHeroClick || event.detail === 0) return;
+  ignoreHeroClick = false;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}, true);
+
+setInterval(() => {
+  if (heroDrag || Date.now() < heroResumeAfter || reduceMotion.matches || document.hidden || hero.matches(':hover, :focus-within')) return;
+  advanceHero(1);
+}, 5500);
 
 const menu = document.querySelector('.menu');
 const navigation = document.querySelector('#navigation');
@@ -101,7 +155,6 @@ document.addEventListener('click', (event) => {
 
 const updatesTrack = document.querySelector('.updates-track');
 const updates = updatesTrack.closest('.updates');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let manuallyScrolled = false;
 let drag = null;
 let ignoreClick = false;

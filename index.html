@@ -56,14 +56,6 @@
         </div>
       </article>
     </div>
-    <div class="wrap hero-bottom">
-      <div class="carousel-controls" hidden role="group" aria-label="Choose a slide">
-        <button type="button" aria-pressed="true">Concert</button>
-        <button type="button" aria-pressed="false">Car show</button>
-        <button type="button" aria-pressed="false">Badminton</button>
-        <button type="button" aria-pressed="false">Football</button>
-      </div>
-    </div>
   </section>
   <div class="wrap hero-contact">
     <a class="button contact-button" href="https://tinyurl.com/bdbmucnt"><svg class="contact-arrow" viewBox="0 0 60 50" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -76,6 +68,16 @@
       <a href="https://www.facebook.com/share/1CYxWx7LBg/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
     </div>
   </div>
+  <section class="wrap ambassador" aria-labelledby="ambassador-title">
+    <div class="ambassador-copy">
+      <p class="eyebrow">WZ66 Entertainment</p>
+      <h2 id="ambassador-title">Brand Ambassador</h2>
+    </div>
+    <video controls playsinline autoplay muted preload="metadata" width="600" height="338"
+      poster="./assets/brand-ambassador.jpg" src="./assets/brand-ambassador.mp4" aria-label="WZ66 brand ambassador video">
+      Your browser does not support embedded video.
+    </video>
+  </section>
   <section class="wrap section intro" id="about">
     <div><p class="eyebrow">About WZ66</p><h2>Beyond the stage.</h2></div>
     <p>WZ66 Entertainment brings people together through live music, automotive culture and sport. We work with organisers and creators on live events and are developing new experiences, from car shows to badminton and football competitions.</p>
@@ -198,8 +200,9 @@
   <section class="wrap section" id="media">
     <p class="eyebrow">Media</p>
     <h2>Festival Media</h2>
-    <h3 class="media-heading" id="behind-the-scenes">Behind the Scenes</h3>
-    <div class="grid behind-scenes-grid">
+    <h3 class="media-heading" id="behind-the-scenes">Behind the Scenes &amp; Stage Setup</h3>
+    <p class="backstage-hint" id="backstage-hint">Swipe to see more videos and photos.</p>
+    <div class="backstage-rail" role="region" aria-labelledby="behind-the-scenes" aria-describedby="backstage-hint" tabindex="0">
       <figure class="media-card">
         <div class="media-cover behind-scenes-video" data-media="behindTheScenes" data-video-label="Behind the scenes, video 1"><span>Video pending</span></div>
         <figcaption class="card-copy">Behind the scenes · Video 1</figcaption>
@@ -208,9 +211,6 @@
         <div class="media-cover behind-scenes-video" data-media="behindTheScenesSecond" data-video-label="Behind the scenes, video 2"><span>Video pending</span></div>
         <figcaption class="card-copy">Behind the scenes · Video 2</figcaption>
       </figure>
-    </div>
-    <h4 class="media-heading">Stage Setup</h4>
-    <div class="grid stage-setup-grid">
       <figure class="media-card">
         <img class="stage-setup-photo" src="./assets/stage-setup-1.jpg" width="1280" height="1707" loading="lazy" alt="Front view of the stage and surrounding scaffolding during setup">
         <figcaption class="card-copy">Stage site</figcaption>
@@ -224,12 +224,15 @@
         <figcaption class="card-copy">Stage structure</figcaption>
       </figure>
     </div>
+    <div data-optional-media hidden>
     <h3 class="media-heading">Concert Highlights</h3>
     <div class="grid behind-scenes-grid">
       <article class="media-card">
         <div class="media-cover concert" data-media="highlights"><span>Video pending</span></div>
       </article>
     </div>
+    </div>
+    <div data-optional-media hidden>
     <h3 class="media-heading">Photo Gallery</h3>
     <div class="grid media-grid">
       <article class="media-card">
@@ -245,6 +248,7 @@
         <div class="card-copy"><h3>Partnership moments</h3><p>Photos of WZ66 at the event.</p></div>
       </article>
     </div>
+    </div>
   </section>
   <section class="wrap section" id="future">
     <p class="eyebrow">Future experiences</p>
@@ -254,7 +258,6 @@
       <article class="future-card sport" id="badminton"><div><p class="eyebrow">In planning</p><h3>Badminton Competition</h3><p>Details to be announced.</p></div></article>
       <article class="future-card football" id="football"><img class="football-card-motion" src="./assets/football-promo.gif" alt="" width="360" height="480"><div><p class="eyebrow">In planning</p><h3>Football Competition</h3><p>Details to be announced.</p></div></article>
     </div>
-    <p class="caption">Concept imagery</p>
   </section>
   <section class="partner" id="stay-connected" aria-labelledby="stay-connected-title">
     <div class="wrap section intro">
