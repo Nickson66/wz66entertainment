@@ -1,8 +1,6 @@
 // Add media paths only when the official files are ready.
 const concertMedia = {
   highlights: { video: '', captions: '' },
-  behindTheScenes: { video: './assets/behind-the-scenes-1.mp4', captions: '', poster: './assets/behind-the-scenes-1.jpg' },
-  behindTheScenesSecond: { video: './assets/behind-the-scenes-2.mp4', captions: '', poster: './assets/behind-the-scenes-2.jpg' },
   creator: { video: './assets/kol-recommendation-2.mp4', captions: '', poster: '' },
   stage: { image: '', alt: '' },
   audience: { image: '', alt: '' },
@@ -26,7 +24,7 @@ document.querySelectorAll('[data-media]').forEach((panel) => {
     if (panel.hasAttribute('data-autoplay')) {
       video.defaultMuted = true;
       video.muted = true;
-      video.autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      video.dataset.viewportVideo = '';
     }
     const videoLabel = panel.dataset.autoplay || panel.dataset.videoLabel;
     if (videoLabel) video.setAttribute('aria-label', videoLabel);
@@ -269,3 +267,66 @@ lineupRail.addEventListener('click', (event) => {
   event.preventDefault();
   event.stopImmediatePropagation();
 }, true);
+
+const featuredVideos = [...document.querySelectorAll('video[data-viewport-video]')];
+const videoSoundButtons = [...document.querySelectorAll('[data-video-sound]')];
+if ('IntersectionObserver' in window && featuredVideos.length > 0) {
+  const visibility = new Map();
+  let selectedVideo = null;
+  let soundEnabled = false;
+  let playAttempt = 0;
+
+  function playFeatured(video) {
+    const attempt = ++playAttempt;
+    video.muted = !soundEnabled;
+    video.play().catch((error) => {
+      if (attempt !== playAttempt || selectedVideo !== video || error.name !== 'NotAllowedError' || video.muted) return;
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+  }
+
+  function updateVisibleVideo() {
+    const next = document.hidden || reduceMotion.matches ? null : featuredVideos.reduce((best, video) => {
+      const ratio = visibility.get(video) || 0;
+      return ratio >= 0.5 && (!best || ratio > visibility.get(best)) ? video : best;
+    }, null);
+    if (next === selectedVideo) return;
+    playAttempt++;
+    if (selectedVideo) selectedVideo.pause();
+    selectedVideo = next;
+    if (next) playFeatured(next);
+  }
+
+  const videoObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) visibility.set(entry.target, entry.intersectionRatio);
+    updateVisibleVideo();
+  }, { threshold: [0, 0.5, 0.75, 1] });
+  featuredVideos.forEach((video) => {
+    videoObserver.observe(video);
+    video.addEventListener('play', () => {
+      featuredVideos.forEach((other) => { if (other !== video) other.pause(); });
+    });
+  });
+  document.addEventListener('visibilitychange', updateVisibleVideo);
+  reduceMotion.addEventListener('change', updateVisibleVideo);
+
+  for (const button of videoSoundButtons) {
+    const video = button.closest('section').querySelector('video[data-viewport-video]');
+    if (!video) continue;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      for (const control of videoSoundButtons) {
+        control.textContent = soundEnabled ? 'Mute videos' : 'Enable video sound';
+      }
+      if (soundEnabled) {
+        if (selectedVideo && selectedVideo !== video) selectedVideo.pause();
+        selectedVideo = video;
+        playFeatured(video);
+      } else {
+        featuredVideos.forEach((item) => { item.muted = true; });
+      }
+    });
+  }
+}

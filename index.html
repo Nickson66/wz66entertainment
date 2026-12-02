@@ -72,9 +72,11 @@
     <div class="ambassador-copy">
       <p class="eyebrow">WZ66 Entertainment</p>
       <h2 id="ambassador-title">Brand Ambassador</h2>
+      <button class="video-sound" type="button" data-video-sound hidden>Enable video sound</button>
     </div>
-    <video controls playsinline autoplay muted preload="metadata" width="600" height="338"
-      poster="./assets/brand-ambassador.jpg" src="./assets/brand-ambassador.mp4" aria-label="WZ66 brand ambassador video">
+    <video controls playsinline muted preload="metadata" data-viewport-video width="600" height="338"
+      poster="./assets/brand-ambassador.jpg" aria-label="WZ66 brand ambassador video">
+      <source src="./assets/brand-ambassador.mp4" type="video/mp4">
       Your browser does not support embedded video.
     </video>
   </section>
@@ -190,6 +192,7 @@
     <p class="eyebrow">KOL spotlight</p>
     <div class="kol-copy">
       <h2 id="kol-title">Creator Picks</h2>
+      <button class="video-sound" type="button" data-video-sound hidden>Enable video sound</button>
     </div>
     <div class="kol-feature">
       <div class="media-cover microphone kol-player" data-media="creator" data-autoplay="Creator recommendation">
@@ -204,11 +207,19 @@
     <p class="backstage-hint" id="backstage-hint">Swipe to see more videos and photos.</p>
     <div class="backstage-rail" role="region" aria-labelledby="behind-the-scenes" aria-describedby="backstage-hint" tabindex="0">
       <figure class="media-card">
-        <div class="media-cover behind-scenes-video" data-media="behindTheScenes" data-video-label="Behind the scenes, video 1"><span>Video pending</span></div>
+        <div class="media-cover behind-scenes-video">
+          <video class="media-asset" controls playsinline preload="none" poster="./assets/behind-the-scenes-1.jpg" aria-label="Behind the scenes, video 1">
+            <source src="./assets/behind-the-scenes-1.mp4" type="video/mp4">
+          </video>
+        </div>
         <figcaption class="card-copy">Behind the scenes · Video 1</figcaption>
       </figure>
       <figure class="media-card">
-        <div class="media-cover behind-scenes-video" data-media="behindTheScenesSecond" data-video-label="Behind the scenes, video 2"><span>Video pending</span></div>
+        <div class="media-cover behind-scenes-video">
+          <video class="media-asset" controls playsinline preload="none" poster="./assets/behind-the-scenes-2.jpg" aria-label="Behind the scenes, video 2">
+            <source src="./assets/behind-the-scenes-2.mp4" type="video/mp4">
+          </video>
+        </div>
         <figcaption class="card-copy">Behind the scenes · Video 2</figcaption>
       </figure>
       <figure class="media-card">

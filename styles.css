@@ -558,3 +558,15 @@ h3 { font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 2.2rem); line-height: 1.1
 @media (max-width: 700px) {
   .ambassador { grid-template-columns: minmax(0, 1fr); }
 }
+
+.video-sound {
+  margin-top: .65rem;
+  min-height: 2.75rem;
+  padding: .4rem .75rem;
+  border: 1px solid #b989e780;
+  border-radius: .35rem;
+  background: transparent;
+  color: var(--violet);
+  font-size: .86rem;
+}
+.video-sound:hover { background: #332141; }
