@@ -50,10 +50,11 @@ document.querySelectorAll('[data-media]').forEach((panel) => {
   }
 });
 
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector('.hero');
+if (hero) {
 const heroTrack = hero.querySelector('.slides');
 const slides = [...heroTrack.querySelectorAll('.slide')];
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let heroIndex = 0;
 let heroDrag = null;
 let ignoreHeroClick = false;
@@ -116,6 +117,7 @@ setInterval(() => {
   advanceHero(1);
 }, 5500);
 
+}
 const menu = document.querySelector('.menu');
 const navigation = document.querySelector('#navigation');
 
@@ -134,7 +136,7 @@ menu.addEventListener('click', () => setMenu(navigation.hidden));
 navigation.addEventListener('click', (event) => {
   const link = event.target.closest('a');
   if (!link) return;
-  const destination = document.querySelector(link.hash);
+  const destination = link.pathname === location.pathname && link.hash ? document.getElementById(link.hash.slice(1)) : null;
   if (destination) {
     destination.setAttribute('tabindex', '-1');
     destination.focus({ preventScroll: true });
@@ -152,6 +154,7 @@ document.addEventListener('click', (event) => {
 });
 
 const updatesTrack = document.querySelector('.updates-track');
+if (updatesTrack) {
 const updates = updatesTrack.closest('.updates');
 let manuallyScrolled = false;
 let drag = null;
@@ -212,6 +215,7 @@ setInterval(() => {
   }
 }, 4500);
 
+}
 const contactArrow = document.querySelector('.contact-arrow');
 if (contactArrow && 'IntersectionObserver' in window && !reduceMotion.matches) {
   const contactObserver = new IntersectionObserver((entries) => {
@@ -224,6 +228,7 @@ if (contactArrow && 'IntersectionObserver' in window && !reduceMotion.matches) {
 
 const lineupRail = document.querySelector('#lineup-rail');
 const lineupViewer = document.querySelector('.lineup-viewer');
+if (lineupRail && lineupViewer) {
 const lineupImage = lineupViewer.querySelector('img');
 lineupRail.addEventListener('click', (event) => {
   const card = event.target.closest('.lineup-card');
@@ -268,6 +273,7 @@ lineupRail.addEventListener('click', (event) => {
   event.stopImmediatePropagation();
 }, true);
 
+}
 const featuredVideos = [...document.querySelectorAll('video[data-viewport-video]')];
 const videoSoundButtons = [...document.querySelectorAll('[data-video-sound]')];
 if ('IntersectionObserver' in window && featuredVideos.length > 0) {

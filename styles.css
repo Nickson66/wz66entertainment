@@ -570,3 +570,39 @@ h3 { font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 2.2rem); line-height: 1.1
   font-size: .86rem;
 }
 .video-sound:hover { background: #332141; }
+
+/* Event page additions: original feature and gallery styles retained. */
+.feature + .feature { margin-top: 1.5rem; }
+.event-back { padding-top: 1.5rem; }
+.event-back + .section { padding-top: 1.5rem; }
+.update-image.football { --art: url("./assets/football/IMG_5794.webp"); }
+@media (min-width: 850px) { .future-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+.football-photos .lineup-card img { object-fit: cover; }
+
+/* WZ66 — refined interactive controls */
+.button, .text-link, .video-sound, .lineup-viewer button, .menu, .footer > a[href="#top"] {
+  border-radius: .55rem;
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.text-link, .footer > a[href="#top"] {
+  display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
+  min-height: 44px; padding: .65rem 1.05rem; border: 1px solid #b989e780;
+  background: linear-gradient(135deg,#261a32,#18121f); color: #ead9ff;
+  font-size: .92rem; font-weight: 600; line-height: 1.35; text-decoration: none;
+}
+.feature-content .text-link::after { content: "\2197"; font-size: 1.05em; transition: transform .22s ease; }
+.event-back .text-link { background: #15101b; color: #e6d5f7; }
+.button { border: 1px solid transparent; }
+.button.contact-button { border-color: #b989e780; }
+.video-sound, .lineup-viewer button { min-height: 44px; }
+.update-card, .social-card, nav a, .social-links a { transition: background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease; }
+@media (hover: hover) {
+  .text-link:hover, .footer > a[href="#top"]:hover, .video-sound:hover, .lineup-viewer button:hover, .menu:hover { background: #30203e; color: #fff; border-color: #d5a5ff; box-shadow: 0 4px 18px #a855f71c; transform: translateY(-2px); }
+  .button:hover { transform: translateY(-2px); box-shadow: 0 5px 20px #a855f72b; }
+  .feature-content .text-link:hover::after { transform: translate(2px,-2px); }
+  .update-card:hover, .social-card:hover { box-shadow: inset 0 0 0 1px #b989e733; }
+}
+.button:active, .text-link:active, .video-sound:active, .lineup-viewer button:active, .menu:active, .footer > a[href="#top"]:active { transform: translateY(0) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .button, .text-link, .video-sound, .lineup-viewer button, .menu, .footer > a[href="#top"], .update-card, .social-card, nav a, .social-links a, .feature-content .text-link::after { transition: none; transform: none !important; }
+}
